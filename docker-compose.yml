@@ -1,0 +1,23 @@
+services:
+    mysql-master:
+        image: mysql:8.0
+        container_name: mysql-master
+        environment:
+          MYSQL_ROOT_PASSWORD: $ROOT_PASSWORD
+          MYSQL_DATABASE: $DB_NAME
+        ports:
+          - "3306:3306"
+        volumes:
+          - ./master.cnf:/etc/mysql/conf.d/master.cnf
+          - ./sakila-db/sakila-schema.sql:/docker-entrypoint-initdb.d/1-sakila-schema.sql
+          - ./sakila-db/sakila-data.sql:/docker-entrypoint-initdb.d/2-sakila-data.sql
+
+    mysql-slave:
+        image: mysql:8.0
+        container_name: mysql-slave
+        environment:
+          MYSQL_ROOT_PASSWORD: $ROOT_PASSWORD
+        ports:
+          - "3307:3306"
+        volumes:
+          - ./slave.cnf:/etc/mysql/conf.d/slave.cnf
